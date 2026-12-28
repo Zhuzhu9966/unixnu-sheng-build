@@ -1,7 +1,11 @@
 name: seed-test
 on: workflow_dispatch
 jobs:
-  t:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - run: uname -a
+  mac:
     runs-on: macos-15
     steps:
-      - run: sw_vers && uname -m && diskutil info / | head -5
+      - run: sw_vers && diskutil info / | head -3
